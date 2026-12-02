@@ -45,7 +45,6 @@ export function parseFormula(formula: string): Record<string,number> {
   return total
 }
 export function molarMass(formula:string):number {const counts=parseFormula(formula);return Object.entries(counts).reduce((sum,[s,n])=>sum+bySymbol[s].mass*n,0)}
-export function formatFormula(formula:string):string{return formula.replace(/([A-Za-z)])(\d+)/g,'$1$2')}
 export function balanceEquation(raw:string):{equation:string;steps:string[]} {
   const sides=raw.replace(/→|⟶|=/g,'->').split('->')
   if(sides.length!==2)throw new Error('Use an arrow between reactants and products.')

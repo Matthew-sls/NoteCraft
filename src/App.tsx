@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Activity, Atom, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, FilePlus2, FileText, FlaskConical, Home, Menu, MoreHorizontal, Plus, Search, Settings2, Sparkles, Star, Sun, Trash2, X } from 'lucide-react'
 import InfiniteCanvas from './components/InfiniteCanvas'
 import MathLab from './components/MathLab'
@@ -27,7 +27,10 @@ export default function App(){
  const [notebooks,setNotebooks]=useState<Notebook[]>(()=>{try{const s=localStorage.getItem('notecraft-data');return s?JSON.parse(s) as Notebook[]:starter}catch{return starter}})
  const [activeNotebook,setActiveNotebook]=useState('school'),[activePage,setActivePage]=useState('welcome')
  const [view,setView]=useState<View>('notes'),[sidebarOpen,setSidebarOpen]=useState(true),[assistantOpen,setAssistantOpen]=useState(false)
- const [query,setQuery]=useState(''),[dark,setDark]=useState(false),[language,setLanguage]=useState('en'),[toast,setToast]=useState('')
+ const [query,setQuery]=useState(''),[dark,setDark]=useState(false),[language,setLanguage]=useState('en'),[toast,setToast]=useState(''),[paletteOpen,setPaletteOpen]=useState(false),[paletteQuery,setPaletteQuery]=useState('')
+ const paletteInput=useRef<HTMLInputElement>(null)
+ useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setPaletteOpen(true)}if(e.key==='Escape')setPaletteOpen(false)};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[])
+ useEffect(()=>{if(paletteOpen)paletteInput.current?.focus()},[paletteOpen])
  useEffect(()=>{localStorage.setItem('notecraft-data',JSON.stringify(notebooks))},[notebooks])
  const notebook=notebooks.find(n=>n.id===activeNotebook)??notebooks[0]
  const page=notebook?.pages.find(p=>p.id===activePage)??notebook?.pages[0]
@@ -41,6 +44,9 @@ export default function App(){
  const deletePage=()=>{if(!page||!window.confirm('Move this page to trash? This first build deletes it from this browser.'))return;setNotebooks(ns=>ns.map(n=>n.id===activeNotebook?{...n,pages:n.pages.filter(p=>p.id!==page.id)}:n));setActivePage(notebook.pages.find(p=>p.id!==page.id)?.id??'');notify('Page deleted')}
  const wordCount=plain(page?.content??'').trim().split(/\s+/).filter(Boolean).length
  const pageHtml=initialHtml(page?.content??'')
+ const commands=[{label:'Open notes',detail:'Return to the rich text editor',run:()=>setView('notes')},{label:'Open infinite canvas',detail:'Sketch, draw, and move blocks',run:()=>setView('canvas')},{label:'Open Math Studio',detail:'Calculator, equation solver, graphing',run:()=>setView('math')},{label:'Open Chemistry Studio',detail:'Periodic table and chemistry calculators',run:()=>setView('chemistry')},{label:'Open AI companion',detail:'Ask questions about the current page',run:()=>setAssistantOpen(true)},{label:'Create a new page',detail:'Add a page to the current notebook',run:createPage}]
+ const matchingCommands=commands.filter(x=>(x.label+' '+x.detail).toLowerCase().includes(paletteQuery.toLowerCase()))
+ const matchingPages=allPages.filter(p=>(p.title+' '+p.notebook).toLowerCase().includes(paletteQuery.toLowerCase())).slice(0,5)
  return <div className={dark?'app dark':'app'}>
   <header className="topbar"><div className="brand"><div className="brand-mark">n</div><span>note<span className="brand-light">craft</span></span></div><div className="topbar-center"><div className="breadcrumb"><span>Workspace</span><ChevronRight size={14}/><strong>{notebook?.name}</strong>{page&&<><ChevronRight size={14}/><span>{page.title}</span></>}</div></div><div className="top-actions"><button className="icon-btn mobile-menu" title="Toggle sidebar" onClick={()=>setSidebarOpen(!sidebarOpen)}><Menu size={18}/></button><span className="save-status"><span className="save-dot"/>Saved on this device</span><button className="icon-btn" title="Toggle theme" onClick={()=>setDark(!dark)}><Sun size={18}/></button><button className="avatar" title="Local profile">M</button></div></header>
   <div className="shell">
@@ -63,6 +69,7 @@ export default function App(){
    {assistantOpen&&<AssistantPanel pageTitle={page?.title??'Study workspace'} context={plain(page?.content??'')} onInsert={appendToPage} onClose={()=>setAssistantOpen(false)}/>}
    {!assistantOpen&&<aside className="right-rail"><div className="rail-head"><span>STUDY TOOLS</span><MoreHorizontal size={16}/></div><button className="rail-tool" onClick={()=>setView('canvas')}><div className="rail-icon math-bg">✎</div><span><b>Infinite canvas</b><small>Sketch and organise ideas</small></span><ChevronRight size={15}/></button><button className="rail-tool" onClick={()=>setView('math')}><div className="rail-icon math-bg">∑</div><span><b>Math studio</b><small>Calculate and graph</small></span><ChevronRight size={15}/></button><button className="rail-tool" onClick={()=>setView('chemistry')}><div className="rail-icon chem-bg"><FlaskConical size={17}/></div><span><b>Chemistry studio</b><small>Elements and reactions</small></span><ChevronRight size={15}/></button><div className="rail-divider"/><div className="rail-section-title"><Sparkles size={15}/> AI COMPANION</div><div className="tip-card"><div className="tip-decoration">✳</div><b>Understand, don't just memorise.</b><p>Ask the AI companion to explain a difficult idea, inspect your working, or turn notes into practice questions.</p><button className="rail-cta" onClick={()=>setAssistantOpen(true)}>Open AI companion <ChevronRight size={13}/></button></div><div className="rail-bottom"><div className="version-label">NOTECRAFT · STAGE 2 BUILD</div></div></aside>}
   </div>
+  {paletteOpen&&<div className="command-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setPaletteOpen(false)}}><section className="command-palette"><div className="command-search"><Search size={17}/><input ref={paletteInput} value={paletteQuery} onChange={e=>setPaletteQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&matchingCommands[0]){matchingCommands[0].run();setPaletteOpen(false);setPaletteQuery('')}}} placeholder="Search commands and pages…"/><kbd>ESC</kbd></div><div className="command-list">{matchingCommands.map(item=><button key={item.label} onClick={()=>{item.run();setPaletteOpen(false);setPaletteQuery('')}}><Sparkles size={15}/><span><b>{item.label}</b><small>{item.detail}</small></span><ChevronRight size={14}/></button>)}{matchingPages.map(p=><button key={p.id} onClick={()=>{setActiveNotebook(p.notebookId);setActivePage(p.id);setView('notes');setPaletteOpen(false);setPaletteQuery('')}}><FileText size={15}/><span><b>{p.title}</b><small>{p.notebook}</small></span><ChevronRight size={14}/></button>)}{matchingCommands.length===0&&matchingPages.length===0&&<div className="command-empty">No matching commands or pages.</div>}</div><div className="command-footer"><span>↑ ↓ Navigate</span><span>Enter to open</span><span>Ctrl / ⌘ + K</span></div></section></div>}
   {toast&&<div className="toast"><Check size={15}/>{toast}</div>}
  </div>
 }

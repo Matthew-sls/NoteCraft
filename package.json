@@ -23,7 +23,8 @@
     "lucide-react": "^0.468.0",
     "mathjs": "latest",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "dotenv": "latest"
   },
   "devDependencies": {
     "@types/express": "latest",

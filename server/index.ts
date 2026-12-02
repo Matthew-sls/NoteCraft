@@ -1,8 +1,10 @@
 import 'dotenv/config'
 import express from 'express'
+import { rateLimit } from 'express-rate-limit'
 import { createServer } from 'node:http'
 const app=express()
 app.use(express.json({limit:'1mb'}))
+app.use('/api/assistant',rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:'draft-7',legacyHeaders:false}))
 app.get('/api/health',(_req,res)=>res.json({ok:true,aiConfigured:Boolean(process.env.OPENAI_API_KEY)}))
 app.post('/api/assistant',async(req,res)=>{
  const {mode='tutor',level='standard',pageTitle='',context='',question='',history=[]}=req.body??{}

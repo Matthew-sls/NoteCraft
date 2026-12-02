@@ -49,7 +49,7 @@ Restart `npm run dev` after changing environment variables. Never commit your re
 - Handwriting recognition is not implemented yet.
 - Equation solving currently covers common one-variable linear and quadratic forms. The graph is a 2D function plot, not a full CAS.
 - Reaction balancing searches for small positive integer coefficients and is intended for typical school equations. It does not yet cover ionic half-reactions or redox balancing.
-- Element cards include atomic number, symbol, name, approximate atomic mass, group/period where applicable, and category. Detailed electron configurations and full property sheets remain future work.
+- Element cards include atomic number, symbol, name, approximate atomic mass, group/period where applicable, category, and an Aufbau-based electron-configuration estimate. Some transition-metal and heavy-element configurations have exceptions and should be checked against a trusted reference.
 - AI features require a separately configured API key and incur provider usage costs. No AI key is included in this repository.
 - PDF/DOCX export, imports, version history, collaboration, comments, folders, and cloud sync remain future stages.
 

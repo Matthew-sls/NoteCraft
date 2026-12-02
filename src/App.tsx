@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Activity, Atom, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, FilePlus2, FileText, FlaskConical, Home, Menu, MoreHorizontal, Plus, Search, Settings2, Sparkles, Star, Sun, Trash2, X } from 'lucide-react'
+import { Activity, Atom, Check, ChevronDown, ChevronRight, CircleHelp, FilePlus2, FileText, FlaskConical, Home, Menu, MoreHorizontal, Plus, Search, Settings2, Sparkles, Star, Sun, Trash2 } from 'lucide-react'
 import InfiniteCanvas from './components/InfiniteCanvas'
 import MathLab from './components/MathLab'
 import ChemistryLab from './components/ChemistryLab'

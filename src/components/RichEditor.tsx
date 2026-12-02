@@ -6,8 +6,8 @@ import Link from '@tiptap/extension-link'
 import TextAlign from '@tiptap/extension-text-align'
 import Placeholder from '@tiptap/extension-placeholder'
 import { AlignCenter, AlignLeft, AlignRight, Bold, Code, Heading1, Heading2, Highlighter, Italic, Link2, List, ListOrdered, Quote, Redo2, Strikethrough, Underline as UnderlineIcon, Undo2 } from 'lucide-react'
-export default function RichEditor({content,onChange}:{content:string;onChange:(html:string)=>void}){
- const editor=useEditor({extensions:[StarterKit,Underline,Highlight.configure({multicolor:true}),Link.configure({openOnClick:false,autolink:true}),TextAlign.configure({types:['heading','paragraph']}),Placeholder.configure({placeholder:'Start writing. Your ideas have room here…'})],content,immediatelyRender:false,onUpdate:({editor})=>onChange(editor.getHTML()),editorProps:{attributes:{class:'tiptap-content',spellcheck:'true'}}})
+export default function RichEditor({content,onChange,language}:{content:string;onChange:(html:string)=>void;language:string}){
+ const editor=useEditor({extensions:[StarterKit,Underline,Highlight.configure({multicolor:true}),Link.configure({openOnClick:false,autolink:true}),TextAlign.configure({types:['heading','paragraph']}),Placeholder.configure({placeholder:'Start writing. Your ideas have room here…'})],content,immediatelyRender:false,onUpdate:({editor})=>onChange(editor.getHTML()),editorProps:{attributes:{class:'tiptap-content',spellcheck:'true',lang:language}}})
  if(!editor)return <div className="rich-editor-loading">Preparing your editor…</div>
  const action=(fn:()=>void)=>()=>{fn();editor.chain().focus().run()}
  return <div className="rich-editor">

@@ -48,7 +48,7 @@ export default function App() {
   const insert = (text: string) => { updatePage({ content: (page?.content ?? '') + text }); notify('Added to your page') }
   const mathResult = (() => {
     const s = mathInput.trim()
-    if (!/^[\d\s()+\-*/%.^]+$/.test(s)) return 'Use numbers and basic operators only'
+    if (!/^[0-9\s()+\-*\/% .^]+$/.test(s)) return 'Use numbers and basic operators only'
     try { const value = Function('"use strict"; return (' + s.replace(/\^/g, '**') + ')')(); return Number.isFinite(value) ? String(value) : 'Cannot calculate this expression' } catch { return 'Check the expression and try again' }
   })()
 

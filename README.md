@@ -26,7 +26,7 @@ Open the local Vite address printed in your terminal.
 
 - **Rich text editor:** headings, bold, italic, underline, strike-through, highlights, lists, quotes, code blocks, alignment, links, undo/redo, and browser spellcheck language selection.
 - **Infinite canvas:** pan, zoom, movable text blocks, sticky notes, and freehand pen/eraser. Canvas data is saved locally per page.
-- **Math studio:** scientific expression evaluation, linear and quadratic equation walkthroughs, and local function plotting.
+- **Math studio:** scientific expression evaluation, linear and quadratic equation walkthroughs, local function plotting, and a LaTeX equation typesetter with KaTeX preview.
 - **Chemistry studio:** searchable 118-element periodic table, formula parsing and molar-mass calculation, school-level reaction balancing, moles, concentration, dilution, pH, and percentage-yield calculators.
 - **AI companion:** page-aware tutor modes for explaining, diagnosing, summarising, organising, improving writing, quizzes, and flashcards. AI requests are sent through a server endpoint; the API key is never placed in browser code.
 - Existing notebook and page data continues to use browser localStorage.

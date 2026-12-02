@@ -31,3 +31,5 @@
 .property-grid .electron-config{grid-column:1/-1;display:flex;flex-direction:row;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}.property-grid .electron-config strong{font:10px ui-monospace,monospace;overflow-wrap:anywhere;text-align:right}
 
 .canvas-color{width:22px;height:22px;padding:2px;border:1px solid var(--line);border-radius:5px;background:var(--surface);cursor:pointer}
+
+.latex-input{height:105px;padding:12px;resize:vertical;font:13px/1.7 ui-monospace,monospace}.latex-preview{min-height:115px;margin:14px 0;padding:20px;display:grid;place-items:center;overflow:auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;color:var(--ink)}.latex-preview .katex-display{margin:0}

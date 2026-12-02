@@ -10,7 +10,17 @@ const rows: [string,string,number,number|null,number,string][] = [
 ["Fr","Francium",223,1,7,"alkali metal"],["Ra","Radium",226,2,7,"alkaline earth"],["Ac","Actinium",227,3,7,"actinide"],["Th","Thorium",232.04,null,7,"actinide"],["Pa","Protactinium",231.04,null,7,"actinide"],["U","Uranium",238.03,null,7,"actinide"],["Np","Neptunium",237,null,7,"actinide"],["Pu","Plutonium",244,null,7,"actinide"],["Am","Americium",243,null,7,"actinide"],["Cm","Curium",247,null,7,"actinide"],["Bk","Berkelium",247,null,7,"actinide"],["Cf","Californium",251,null,7,"actinide"],["Es","Einsteinium",252,null,7,"actinide"],["Fm","Fermium",257,null,7,"actinide"],["Md","Mendelevium",258,null,7,"actinide"],["No","Nobelium",259,null,7,"actinide"],["Lr","Lawrencium",266,null,7,"actinide"],
 ["Rf","Rutherfordium",267,4,7,"transition metal"],["Db","Dubnium",268,5,7,"transition metal"],["Sg","Seaborgium",269,6,7,"transition metal"],["Bh","Bohrium",270,7,7,"transition metal"],["Hs","Hassium",277,8,7,"transition metal"],["Mt","Meitnerium",278,9,7,"unknown"],["Ds","Darmstadtium",281,10,7,"unknown"],["Rg","Roentgenium",282,11,7,"unknown"],["Cn","Copernicium",285,12,7,"transition metal"],["Nh","Nihonium",286,13,7,"unknown"],["Fl","Flerovium",289,14,7,"unknown"],["Mc","Moscovium",290,15,7,"unknown"],["Lv","Livermorium",293,16,7,"unknown"],["Ts","Tennessine",294,17,7,"halogen"],["Og","Oganesson",294,18,7,"noble gas"]
 ]
-export const elements: ElementInfo[] = rows.map((r,i)=>({number:i+1,symbol:r[0],name:r[1],mass:r[2],group:r[3],period:r[4],category:r[5]}))
+const orbitalOrder:[string,number][]=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2],['3d',10],['4p',6],['5s',2],['4d',10],['5p',6],['6s',2],['4f',14],['5d',10],['6p',6],['7s',2],['5f',14],['6d',10],['7p',6]]
+const nobleCores=[{z:2,s:'He'},{z:10,s:'Ne'},{z:18,s:'Ar'},{z:36,s:'Kr'},{z:54,s:'Xe'},{z:86,s:'Rn'}]
+function electronConfiguration(z:number):string{
+ const fill=(count:number)=>{let left=count;const out:[string,number][]=[];for(const [orbital,capacity] of orbitalOrder){if(left<=0)break;const n=Math.min(left,capacity);out.push([orbital,n]);left-=n}return out}
+ const core=[...nobleCores].reverse().find(x=>x.z<z)
+ const full=fill(z)
+ if(!core)return full.map(([orbital,n])=>orbital+n).join(' ')
+ const base=fill(core.z),remaining=full.map(([orbital,n])=>[orbital,n-(base.find(x=>x[0]===orbital)?.[1]??0)] as [string,number]).filter(x=>x[1]>0)
+ return '['+core.s+'] '+remaining.map(([orbital,n])=>orbital+n).join(' ')
+}
+export const elements: ElementInfo[] = rows.map((r,i)=>({number:i+1,symbol:r[0],name:r[1],mass:r[2],group:r[3],period:r[4],category:r[5],config:electronConfiguration(i+1)}))
 export const bySymbol = Object.fromEntries(elements.map(e=>[e.symbol,e])) as Record<string,ElementInfo>
 
 export function parseFormula(formula: string): Record<string,number> {

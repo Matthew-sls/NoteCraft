@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Eraser, Hand, Minus, MousePointer2, PenLine, Plus, StickyNote, Type, ZoomIn, ZoomOut } from 'lucide-react'
+import { Eraser, Hand, MousePointer2, PenLine, StickyNote, Type, ZoomIn, ZoomOut } from 'lucide-react'
 type Item={id:string;x:number;y:number;w:number;h:number;text:string;color:string;kind:'text'|'note'}
 type Stroke={id:string;points:{x:number;y:number}[];color:string;width:number}
 const key=(id:string)=>'notecraft-canvas-'+id

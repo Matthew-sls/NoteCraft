@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Bot, Check, ChevronDown, Send, Sparkles, X } from 'lucide-react'
+import { Bot, Check, Send, Sparkles, X } from 'lucide-react'
 type Mode='tutor'|'summarize'|'organize'|'improve'|'quiz'|'flashcards'|'diagnose'
 type Message={role:'user'|'assistant';content:string}
 export default function AssistantPanel({pageTitle,context,onInsert,onClose}:{pageTitle:string;context:string;onInsert:(text:string)=>void;onClose?:()=>void}){
- const [mode,setMode]=useState<Mode>('tutor'),[level,setLevel]=useState('standard'),[question,setQuestion]=useState(''),[messages,setMessages]=useState<Message[]>([]),[loading,setLoading]=useState(false),[error,setError]=useState(''),[draft,setDraft]=useState<string|null>(null)
+ const [mode,setMode]=useState<Mode>('tutor'),[level,setLevel]=useState('standard'),[question,setQuestion]=useState(''),[messages,setMessages]=useState<Message[]>([]),[loading,setLoading]=useState(false),[error,setError]=useState('')
  const ask=async(text=question)=>{
   if(!text.trim()||loading)return
-  setMessages(v=>[...v,{role:'user',content:text}]);setQuestion('');setError('');setLoading(true);setDraft(null)
+  setMessages(v=>[...v,{role:'user',content:text}]);setQuestion('');setError('');setLoading(true)
   try{
    const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,level,pageTitle,context:context.slice(0,18000),question:text,history:messages.slice(-8)})})
    const data=await response.json()

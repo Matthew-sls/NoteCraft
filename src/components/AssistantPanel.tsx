@@ -11,7 +11,7 @@ export default function AssistantPanel({pageTitle,context,onInsert,onClose}:{pag
    const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,level,pageTitle,context:context.slice(0,18000),question:text,history:messages.slice(-8)})})
    const data=await response.json()
    if(!response.ok)throw new Error(data.error||'The assistant could not respond.')
-   setMessages(v=>[...v,{role:'assistant',content:data.answer}]);setDraft(data.answer)
+   setMessages(v=>[...v,{role:'assistant',content:data.answer}])
   }catch(e){setError(e instanceof Error?e.message:'Connection failed. Check the server setup.')}
   finally{setLoading(false)}
  }

@@ -29,7 +29,7 @@ Open the local Vite address printed in your terminal.
 - **Math studio:** scientific expression evaluation, linear and quadratic equation walkthroughs, local function plotting, and a LaTeX equation typesetter with KaTeX preview.
 - **Chemistry studio:** searchable 118-element periodic table, formula parsing and molar-mass calculation, school-level reaction balancing, moles, concentration, dilution, pH, and percentage-yield calculators.
 - **AI companion:** page-aware tutor modes for explaining, diagnosing, summarising, organising, improving writing, quizzes, and flashcards. AI requests are sent through a server endpoint; the API key is never placed in browser code.
-- Existing notebook and page data continues to use browser localStorage.
+- Global command palette with Ctrl/⌘ + K navigation and page search.\n- Existing notebook and page data continues to use browser localStorage.
 
 ## AI setup
 
@@ -39,7 +39,7 @@ The AI companion is optional. Copy `.env.example` to `.env` and set:
 - `OPENAI_MODEL` — optional model override
 - `OPENAI_BASE_URL` — optional compatible API endpoint override
 
-Restart `npm run dev` after changing environment variables. Never commit your real `.env` file. Page content is sent to your configured AI provider only when you submit a request.
+Restart `npm run dev` after changing environment variables. Never commit your real `.env` file. Page content is sent to your configured AI provider only when you submit a request. The local API applies a basic per-IP request limit. Before exposing the API server publicly, add authentication, origin restrictions, and deployment-specific security controls.
 
 ## Current limitations
 

@@ -24,7 +24,8 @@
     "mathjs": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "dotenv": "latest"
+    "dotenv": "latest",
+    "express-rate-limit": "latest"
   },
   "devDependencies": {
     "@types/express": "latest",

@@ -11,13 +11,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tiptap/extension-highlight": "latest",
-    "@tiptap/extension-link": "latest",
-    "@tiptap/extension-placeholder": "latest",
-    "@tiptap/extension-text-align": "latest",
-    "@tiptap/extension-underline": "latest",
-    "@tiptap/react": "latest",
-    "@tiptap/starter-kit": "latest",
+    "@tiptap/extension-highlight": "^2.11.5",
+    "@tiptap/extension-link": "^2.11.5",
+    "@tiptap/extension-placeholder": "^2.11.5",
+    "@tiptap/extension-text-align": "^2.11.5",
+    "@tiptap/extension-underline": "^2.11.5",
+    "@tiptap/react": "^2.11.5",
+    "@tiptap/starter-kit": "^2.11.5",
     "express": "latest",
     "katex": "^0.16.11",
     "lucide-react": "^0.468.0",
@@ -33,6 +33,7 @@
     "tsx": "latest",
     "typescript": "latest",
     "vite": "latest",
-    "@vitejs/plugin-react": "latest"
+    "@vitejs/plugin-react": "latest",
+    "@types/node": "latest"
   }
 }
